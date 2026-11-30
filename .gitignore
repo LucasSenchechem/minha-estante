@@ -222,4 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Minha Estante: banco de dados local
 *.db
+
+# macOS
+.DS_Store

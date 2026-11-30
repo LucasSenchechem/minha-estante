@@ -43,7 +43,7 @@ Utilizo Inteligência Artificial como **apoio** neste projeto, já que estou apr
 - [ ] Definir meta anual de leitura
 - [ ] Exportar a estante para CSV
 
-> A especificação completa está em [`minha-estante/REQUISITOS.md`](minha-estante/REQUISITOS.md).
+> A especificação completa está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
 
 ---
 
@@ -100,6 +100,8 @@ MINHA-ESTANTE/
 
 ## 🚀 Como executar
 
+> 🚧 **Em desenvolvimento:** o código ainda não foi publicado. As instruções abaixo valerão a partir da v1.0.
+
 ### Pré-requisitos
 - Python 3.10 ou superior
 - Git
@@ -108,7 +110,7 @@ MINHA-ESTANTE/
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SEU-USUARIO/minha-estante.git
+   git clone https://github.com/LucasSenchechem/minha-estante.git
    cd minha-estante
    ```
 
@@ -154,4 +156,4 @@ pytest
 
 **Lucas Van Santen Senchechem**
 Estudante de Engenharia de Software
-[GitHub](https://github.com/LucasSenchechem) · [LinkedIn][(https://linkedin.com/in/SEU-USUARIO)](https://www.linkedin.com/in/lucas-senchechem-57a14a40b/)
+[GitHub](https://github.com/LucasSenchechem)
