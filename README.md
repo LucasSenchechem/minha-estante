@@ -43,7 +43,7 @@ Utilizo Inteligência Artificial como **apoio** neste projeto, já que estou apr
 - [ ] Definir meta anual de leitura
 - [ ] Exportar a estante para CSV
 
-> A especificação completa está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
+> A especificação completa está em [`minha-estante/REQUISITOS.md`](minha-estante/REQUISITOS.md).
 
 ---
 
@@ -154,4 +154,4 @@ pytest
 
 **Lucas Van Santen Senchechem**
 Estudante de Engenharia de Software
-[GitHub][(https://github.com/SEU-USUARIO)](https://github.com/LucasSenchechem) · [LinkedIn](https://linkedin.com/in/SEU-USUARIO)
+[GitHub](https://github.com/LucasSenchechem) · [LinkedIn](https://linkedin.com/in/SEU-USUARIO)
