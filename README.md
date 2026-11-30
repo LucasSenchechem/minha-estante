@@ -152,6 +152,6 @@ pytest
 
 ## 👤 Autor
 
-**[Seu Nome]**
+**Lucas Van Santen Senchechem**
 Estudante de Engenharia de Software
-[GitHub](https://github.com/SEU-USUARIO) · [LinkedIn](https://linkedin.com/in/SEU-USUARIO)
+[GitHub][(https://github.com/SEU-USUARIO)](https://github.com/LucasSenchechem) · [LinkedIn](https://linkedin.com/in/SEU-USUARIO)
