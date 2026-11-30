@@ -154,4 +154,4 @@ pytest
 
 **Lucas Van Santen Senchechem**
 Estudante de Engenharia de Software
-[GitHub](https://github.com/LucasSenchechem) · [LinkedIn](https://linkedin.com/in/SEU-USUARIO)
+[GitHub](https://github.com/LucasSenchechem) · [LinkedIn][(https://linkedin.com/in/SEU-USUARIO)](https://www.linkedin.com/in/lucas-senchechem-57a14a40b/)
