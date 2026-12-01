@@ -10,5 +10,6 @@
         "**/__pycache__": true,
         "**/.pytest_cache": true,
         "**/.DS_Store": true
-    }
+    },
+    "editor.fontSize": 12
 }
