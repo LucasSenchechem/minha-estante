@@ -16,3 +16,10 @@ No final do dia, meu exemplo funcionou, cadastrei dois livros, com autor etc den
 Terceiro dia, hoje mexi na pasta _services.py_. Pelo o que eu estudei, ela fará a conexão entre a interface e o banco de dados. Hoje, já tive uma maior familiaridade com o Terminal, já estou tendo uma evolução nos atalhos do teclado e aprendendo cada vez mais sobre a linguagem _Python_. Aprendi na prática o ValueError, uma boa funcao para eu me aprofundar e tive alguns erros de _Indentação_, isso foi bom para eu melhorar meus conhecimentos.
 
 Hoje, fiz menos coisas, mas já notei uma evolução na minha percepção dentro do ambiente de desenvolvimento, espero melhorar cada dia mais.
+
+### 03/12/2026
+Quarto dia, hoje, eu escrevi muito mais código manual, foi bom para eu decorar a sintaxe de Python, treinar minha lógica sem IA e aprender com meus erros. Me deparei com problemas de código que eu não sabia resolver ao certo, mas fiz do jeito que achava que estava correto e pedi para o Claude me corrigir depois. 
+
+Estou começando a entender cada vez mais a arquiteta do projeto: o Main sendo, literalmente, a parte principal do código, database.py sendo a ponte entre o código e o banco de dados, o repository.py conecta as informações que vem e vão do banco de dados com as funções que o usuário tem em services.py e o cli.py é a interface do usuário com as funções que o programa exerce, como cadastras, listar etc.
+
+Estou gostando do resultado, hoje ja consegui cadastrar e listar livros. Estou aprendendo bastante.
