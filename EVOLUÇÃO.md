@@ -23,3 +23,8 @@ Quarto dia, hoje, eu escrevi muito mais código manual, foi bom para eu decorar 
 Estou começando a entender cada vez mais a arquiteta do projeto: o Main sendo, literalmente, a parte principal do código, database.py sendo a ponte entre o código e o banco de dados, o repository.py conecta as informações que vem e vão do banco de dados com as funções que o usuário tem em services.py e o cli.py é a interface do usuário com as funções que o programa exerce, como cadastras, listar etc.
 
 Estou gostando do resultado, hoje ja consegui cadastrar e listar livros. Estou aprendendo bastante.
+
+### 04/12/2026
+Hoje não fiz muita coisa, no cronograma feito pelo Claude, realizamos a construção de 8 testes automáticos, como: não permitir cadastro sem autor e título, questão das páginas e da data de publicação. Tudo conforme os requesitos.
+
+A sintaxe hoje foi mais robusta, teve coisas que não entendi, mas, em resumo, o que eu fiz hoje, com as minhas palavras, foi criar 8 testes automáticos para testar o sistema sem o usuário precisar testa-lo. Ainda estou me batendo para decorar a questão do terminal, decorar o git push, git pull, etc, mas acredito que isso venha com o tempo.
