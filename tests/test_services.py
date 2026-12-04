@@ -1,0 +1,69 @@
+
+from datetime import date
+
+import pytest
+
+from estante.services import cadastrar_livros, obter_livros
+
+
+def teste_cadastrar_livro_valido():
+    novo_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "1899")
+
+    livros = obter_livros()
+    assert len(livros) == 1
+    assert livros[0] == (novo_id, "Dom Casmurro", "Machado de Assis", 256, 1899)
+
+
+def teste_recusa_titulo_vazio():
+    with pytest.raises(ValueError, match= "O título é obrigatório."):
+        cadastrar_livros("   ", "Autor", "100", "")
+
+    assert obter_livros() == []
+
+
+def teste_cadastra_livro_sem_ano():
+    novo_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", None)
+    
+    livros = obter_livros()
+    assert len(livros) == 1
+    assert livros[0] == (novo_id, "Dom Casmurro", "Machado de Assis", 256, None)
+
+
+def teste_recusa_autor_vazio():
+    with pytest.raises(ValueError, match= "O autor do livro é obrigatório."):
+        cadastrar_livros("Dom Casmurro", "    ", "100", "")
+    
+    assert obter_livros() == []
+
+
+def teste_recusa_paginas_negativas():
+    with pytest.raises(ValueError, match= "O número de páginas deve ser maior que zero."):
+        cadastrar_livros("Dom Casmurro", "Machado de Assis", "-5", "")
+    
+    assert obter_livros() == []
+
+
+def teste_recusa_paginas_nao_numericas():
+    with pytest.raises(ValueError, match= "O número de páginas deve ser um número inteiro."):
+        cadastrar_livros("Dom Casmurro", "Machado de Assis", "abc", "")
+    
+    assert obter_livros() == []
+
+
+def test_recusa_zero_paginas():
+    with pytest.raises(ValueError, match="O número de páginas deve ser maior que zero."):
+        cadastrar_livros("Dom Casmurro", "Machado de Assis", "0", "")
+
+    assert obter_livros() == []
+
+
+def test_recusa_ano_no_futuro():
+    proximo_ano = str(date.today().year + 1)
+    with pytest.raises(ValueError, match= "O ano de publicação não pode ser no futuro"):
+        cadastrar_livros("Dom Casmurro", "Machado de Assis", "100", proximo_ano)
+    
+    assert obter_livros() == []
+
+
+
+
