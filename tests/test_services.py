@@ -1,9 +1,8 @@
-
 from datetime import date
 
 import pytest
 
-from estante.services import cadastrar_livros, obter_livros
+from estante.services import cadastrar_livros, obter_livros, remover_livro
 
 
 def teste_cadastrar_livro_valido():
@@ -15,7 +14,7 @@ def teste_cadastrar_livro_valido():
 
 
 def teste_recusa_titulo_vazio():
-    with pytest.raises(ValueError, match= "O título é obrigatório."):
+    with pytest.raises(ValueError, match="O título é obrigatório."):
         cadastrar_livros("   ", "Autor", "100", "")
 
     assert obter_livros() == []
@@ -23,35 +22,41 @@ def teste_recusa_titulo_vazio():
 
 def teste_cadastra_livro_sem_ano():
     novo_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", None)
-    
+
     livros = obter_livros()
     assert len(livros) == 1
     assert livros[0] == (novo_id, "Dom Casmurro", "Machado de Assis", 256, None)
 
 
 def teste_recusa_autor_vazio():
-    with pytest.raises(ValueError, match= "O autor do livro é obrigatório."):
+    with pytest.raises(ValueError, match="O autor do livro é obrigatório."):
         cadastrar_livros("Dom Casmurro", "    ", "100", "")
-    
+
     assert obter_livros() == []
 
 
 def teste_recusa_paginas_negativas():
-    with pytest.raises(ValueError, match= "O número de páginas deve ser maior que zero."):
+    with pytest.raises(
+        ValueError, match="O número de páginas deve ser maior que zero."
+    ):
         cadastrar_livros("Dom Casmurro", "Machado de Assis", "-5", "")
-    
+
     assert obter_livros() == []
 
 
 def teste_recusa_paginas_nao_numericas():
-    with pytest.raises(ValueError, match= "O número de páginas deve ser um número inteiro."):
+    with pytest.raises(
+        ValueError, match="O número de páginas deve ser um número inteiro."
+    ):
         cadastrar_livros("Dom Casmurro", "Machado de Assis", "abc", "")
-    
+
     assert obter_livros() == []
 
 
 def test_recusa_zero_paginas():
-    with pytest.raises(ValueError, match="O número de páginas deve ser maior que zero."):
+    with pytest.raises(
+        ValueError, match="O número de páginas deve ser maior que zero."
+    ):
         cadastrar_livros("Dom Casmurro", "Machado de Assis", "0", "")
 
     assert obter_livros() == []
@@ -59,11 +64,31 @@ def test_recusa_zero_paginas():
 
 def test_recusa_ano_no_futuro():
     proximo_ano = str(date.today().year + 1)
-    with pytest.raises(ValueError, match= "O ano de publicação não pode ser no futuro"):
+    with pytest.raises(ValueError, match="O ano de publicação não pode ser no futuro"):
         cadastrar_livros("Dom Casmurro", "Machado de Assis", "100", proximo_ano)
-    
+
     assert obter_livros() == []
 
 
+def test_remove_livro_existente():
+    livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+
+    remover_livro(str(livro_id))
+
+    assert obter_livros() == []
 
 
+def recusa_remover_livro_id_inexistente():
+    remover_livro(9999)
+
+    with pytest.raises(ValueError, match="O id desse livro não existe"):
+        pass
+
+
+def test_recusa_remover_id_nao_numerico():
+    with pytest.raises(ValueError, match="O id deve ser um número inteiro"):
+        remover_livro("abc")
+
+def test_recusa_remover_id_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado"):
+        remover_livro("999")

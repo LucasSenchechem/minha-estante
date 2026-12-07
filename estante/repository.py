@@ -28,3 +28,18 @@ def listar_livros():
     livros = cursor.fetchall()
     conexao.close()
     return livros
+
+
+def excluir_livro(livro_id):
+    """Apaga o livro com seu id. Devolve quantas linhas foram apagadas."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("DELETE FROM livros WHERE id = ?", (livro_id,))
+
+    conexao.commit()
+    apagados = cursor.rowcount
+    conexao.close()
+    return apagados
+
+
