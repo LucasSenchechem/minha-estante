@@ -1,6 +1,6 @@
 from datetime import date
 
-from estante.repository import excluir_livro, inserir_livros, listar_livros, excluir_livro
+from estante.repository import excluir_livro, inserir_livros, listar_livros
 
 
 def cadastrar_livros(titulo, autor, paginas, ano_publicacao=None):
@@ -53,7 +53,6 @@ def remover_livro(livro_id):
     except ValueError:
         raise ValueError("O id deve ser um número inteiro.")
 
-    try: 
-        apagados = excluir_livro(livro_id)
-    except ValueError:
-        raise ValueError(f"O livro com id {livro_id} não foi encontrado.")
+    apagados = excluir_livro(livro_id)
+    if apagados == 0:
+        raise ValueError("Nenhum livro encontrado com esse id.")

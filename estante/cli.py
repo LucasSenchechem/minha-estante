@@ -1,5 +1,5 @@
 
-from estante.services import cadastrar_livros, obter_livros
+from estante.services import cadastrar_livros, obter_livros, remover_livro
 
 
 def menu_cadastrar():
@@ -32,17 +32,33 @@ def executar():
         print("\n=== MINHA ESTANTE ===")
         print("1 - Cadastrar livro")
         print("2 - Listar livros")
+        print("3 - Remover livro")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
             menu_cadastrar()
         elif opcao == "2":
             menu_listar()
+        elif opcao == "3":
+            menu_remover()
         elif opcao == "0":
             print("Até mais!")
             break
         else:
             print("Escolha uma opção válida.")
+
+
+def menu_remover():
+    print("\n--- Apagar livro ---")
+    try:
+        livro_id = input("id do livro: ")
+        remover_livro(livro_id)
+        print("Livro removido com sucesso!")
+    except ValueError as error:
+        print(f"Erro ao remover {error}")
+
+
+
 
 
 
