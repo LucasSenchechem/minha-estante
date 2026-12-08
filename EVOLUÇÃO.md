@@ -28,3 +28,13 @@ Estou gostando do resultado, hoje ja consegui cadastrar e listar livros. Estou a
 Hoje não fiz muita coisa, no cronograma feito pelo Claude, realizamos a construção de 8 testes automáticos, como: não permitir cadastro sem autor e título, questão das páginas e da data de publicação. Tudo conforme os requesitos.
 
 A sintaxe hoje foi mais robusta, teve coisas que não entendi, mas, em resumo, o que eu fiz hoje, com as minhas palavras, foi criar 8 testes automáticos para testar o sistema sem o usuário precisar testa-lo. Ainda estou me batendo para decorar a questão do terminal, decorar o git push, git pull, etc, mas acredito que isso venha com o tempo.
+
+### 07/12/2026
+Esqueci de escrever no dia kkkkkk, mas ontem foi um dia corrido, não fiz muitas coisas e não consegui escrever porque tive que sair correndo do trabalho.
+
+### 08/12/2026
+Hoje eu instalei a função _Remover Livro_ para os usuários. Atualizei o código do Cli.py, do Services.py e arrumei alguns erros da parte dos testes.
+
+De aprendizado, aprendi quando usar o _Print_ ou o _Raise_, o print so mostra qual o erro que já esta escrito em outro lugar, já o Raise mostra o erro em si. No Services, usamos o Raise, no Cli, usamos um simples print usando o _as error_.
+
+Hoje, assinei o meu Claude Code próprio, espero que me auxilie ainda mais nesse processo.
