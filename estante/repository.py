@@ -43,3 +43,14 @@ def excluir_livro(livro_id):
     return apagados
 
 
+def buscar_livro_por_id(livro_id):
+    """Busca detalhes do livro a partir do seu id. Devolve os detalhes do livro selecionado. Devolve None se o id não existir."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT id, titulo, autor, paginas, ano_publicacao FROM livros WHERE id = ?", (livro_id,))
+    
+    detalhes = cursor.fetchone()
+    conexao.close()
+    return detalhes
+
