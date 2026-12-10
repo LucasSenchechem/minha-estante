@@ -38,3 +38,6 @@ Hoje eu instalei a função _Remover Livro_ para os usuários. Atualizei o códi
 De aprendizado, aprendi quando usar o _Print_ ou o _Raise_, o print so mostra qual o erro que já esta escrito em outro lugar, já o Raise mostra o erro em si. No Services, usamos o Raise, no Cli, usamos um simples print usando o _as error_.
 
 Hoje, assinei o meu Claude Code próprio, espero que me auxilie ainda mais nesse processo.
+
+### 09/12/2026
+Não deu tempo de novo de escrever, estou escrevendo um dia depois, mas implementei a funcao de ver detalhes do livro no menu, usando o repository e o cli. Foi mais tranquilo, estou pegando o jeito.
