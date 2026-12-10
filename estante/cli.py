@@ -1,5 +1,10 @@
 
-from estante.services import cadastrar_livros, obter_livros, remover_livro
+from estante.services import (
+    cadastrar_livros,
+    obter_detalhes_do_livro,
+    obter_livros,
+    remover_livro,
+)
 
 
 def menu_cadastrar():
@@ -33,6 +38,7 @@ def executar():
         print("1 - Cadastrar livro")
         print("2 - Listar livros")
         print("3 - Remover livro")
+        print("4 - Ver detalhes do livro")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -41,6 +47,8 @@ def executar():
             menu_listar()
         elif opcao == "3":
             menu_remover()
+        elif opcao == "4":
+            menu_detalhes()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -55,7 +63,24 @@ def menu_remover():
         remover_livro(livro_id)
         print("Livro removido com sucesso!")
     except ValueError as error:
-        print(f"Erro ao remover {error}")
+        print(f"Erro ao remover: {error}")
+
+
+def menu_detalhes():
+    print("\n--- Detalhes do livro ---")
+    try:
+        livro_id = input("id do livro: ")
+        detalhes = obter_detalhes_do_livro(livro_id)
+        
+        livro_id, titulo, autor, paginas, ano = detalhes
+        print(f"Título: {titulo}")
+        print(f"Autor: {autor}")
+        print(f"Páginas: {paginas}")
+        print(f"Ano de publicação: {ano or '-'}")
+    except ValueError as error:
+        print(f"Erro ao obter detalhes: {error}")    
+        
+
 
 
 

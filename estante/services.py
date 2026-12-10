@@ -1,6 +1,11 @@
 from datetime import date
 
-from estante.repository import excluir_livro, inserir_livros, listar_livros
+from estante.repository import (
+    buscar_livro_por_id,
+    excluir_livro,
+    inserir_livros,
+    listar_livros,
+)
 
 
 def cadastrar_livros(titulo, autor, paginas, ano_publicacao=None):
@@ -47,7 +52,7 @@ def obter_livros():
 
 
 def remover_livro(livro_id):
-    """Remove o livro pelo id. Dá erro se o id for. inválido ou não existir"""
+    """Remove o livro pelo id. Dá erro se o id for inválido ou não existir"""
     try:
         livro_id = int(livro_id)
     except ValueError:
@@ -56,3 +61,18 @@ def remover_livro(livro_id):
     apagados = excluir_livro(livro_id)
     if apagados == 0:
         raise ValueError("Nenhum livro encontrado com esse id.")
+
+
+def obter_detalhes_do_livro(livro_id):
+    """Obtem detalhes do livro pelo id. Dá erro se o id for inválido ou não existir"""
+    try:
+        livro_id = int(livro_id)
+    except ValueError:
+        raise ValueError("O id deve ser um número inteiro.")
+        
+    detalhes = buscar_livro_por_id(livro_id)
+    if detalhes is None:
+        raise ValueError("Nenhum livro encontrado com esse id.")
+
+    return detalhes
+
