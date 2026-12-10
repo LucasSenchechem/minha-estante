@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 
 from estante.services import (
+    buscar_livros_por_termo,
     cadastrar_livros,
     obter_detalhes_do_livro,
     obter_livros,
@@ -107,3 +108,25 @@ def test_recusa_detalhes_id_inexistente():
 def test_recusa_detalhes_id_nao_numerico():
     with pytest.raises(ValueError, match="O id deve ser um número inteiro"):
         obter_detalhes_do_livro("abc")
+
+
+def test_busca_por_titulo_ou_autor():
+    
+    livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    cadastrar_livros("O Cortiço", "Aluísio Azevedo", "300", "")
+
+    busca = buscar_livros_por_termo("machado")
+    assert len(busca) == 1
+    assert busca[0] == (livro_id, "Dom Casmurro", "Machado de Assis", 256, None)
+
+
+def test_busca_sem_resultado():
+    cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    assert buscar_livros_por_termo("kjdsdakahafk") == []
+
+
+def test_recusa_busca_vazia():
+    with pytest.raises(ValueError, match="Nenhum termo digitado."):
+        buscar_livros_por_termo("  ")
+
+    
