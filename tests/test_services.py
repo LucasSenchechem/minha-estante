@@ -2,7 +2,12 @@ from datetime import date
 
 import pytest
 
-from estante.services import cadastrar_livros, obter_livros, remover_livro
+from estante.services import (
+    cadastrar_livros,
+    obter_detalhes_do_livro,
+    obter_livros,
+    remover_livro,
+)
 
 
 def teste_cadastrar_livro_valido():
@@ -78,13 +83,6 @@ def test_remove_livro_existente():
     assert obter_livros() == []
 
 
-def recusa_remover_livro_id_inexistente():
-    remover_livro(9999)
-
-    with pytest.raises(ValueError, match="O id desse livro não existe"):
-        pass
-
-
 def test_recusa_remover_id_nao_numerico():
     with pytest.raises(ValueError, match="O id deve ser um número inteiro"):
         remover_livro("abc")
@@ -92,3 +90,20 @@ def test_recusa_remover_id_nao_numerico():
 def test_recusa_remover_id_inexistente():
     with pytest.raises(ValueError, match="Nenhum livro encontrado"):
         remover_livro("999")
+
+
+def test_exibe_detalhes_livro_existente():
+    livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+   
+    detalhes = obter_detalhes_do_livro(str(livro_id))
+
+    assert detalhes == (livro_id, "Dom Casmurro", "Machado de Assis", 256, None)
+
+def test_recusa_detalhes_id_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado"):
+        obter_detalhes_do_livro(999)
+
+
+def test_recusa_detalhes_id_nao_numerico():
+    with pytest.raises(ValueError, match="O id deve ser um número inteiro"):
+        obter_detalhes_do_livro("abc")
