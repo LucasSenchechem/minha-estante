@@ -11,41 +11,8 @@ from estante.repository import (
 
 def cadastrar_livros(titulo, autor, paginas, ano_publicacao=None):
     """Valida os dados e cadastra o livro. Depois, devolve o ID gerado."""
-
-    # 1. Tirar espaços extras das pontas
-    titulo = titulo.strip()
-    autor = autor.strip()
-
-    # 2. Título e autor são obrigatórios
-
-    if not titulo:
-        raise ValueError("O título é obrigatório.")
-
-    if not autor:
-        raise ValueError("O autor do livro é obrigatório.")
-
-    # 3. Páginas: converter para número e validar
-    try:
-        paginas = int(paginas)
-    except ValueError:
-        raise ValueError("O número de páginas deve ser um número inteiro.")
-
-    if paginas <= 0:
-        raise ValueError("O número de páginas deve ser maior que zero.")
-    # 4. Ano: opcional, mas não pode ser no futuro (RN01)
-    if ano_publicacao:
-        try:
-            ano_publicacao = int(ano_publicacao)
-        except ValueError:
-            raise ValueError("O ano de publicação deve ser um número inteiro.")
-
-        if ano_publicacao > date.today().year:
-            raise ValueError("O ano de publicação não pode ser no futuro.")
-    else:
-        ano_publicacao = None
-
+    titulo, autor, paginas, ano_publicacao = validar_dados_livro(titulo, autor, paginas, ano_publicacao)
     return inserir_livros(titulo, autor, paginas, ano_publicacao)
-
 
 def obter_livros():
     """Devolve todos os livros."""
@@ -84,6 +51,50 @@ def buscar_livros_por_termo(termo):
         raise ValueError("Nenhum termo digitado.")
     
     return buscar_livros(termo)
+
+
+def editar_dados_do_livro(titulo, autor, paginas, ano_publicacao=None):
+    pass
+
+
+def validar_dados_livro(titulo, autor, paginas, ano_publicacao):
+    
+    # 1. Tirar espaços extras das pontas
+        titulo = titulo.strip()
+        autor = autor.strip()
+    
+        # 2. Título e autor são obrigatórios
+    
+        if not titulo:
+            raise ValueError("O título é obrigatório.")
+    
+        if not autor:
+            raise ValueError("O autor do livro é obrigatório.")
+    
+        # 3. Páginas: converter para número e validar
+        try:
+            paginas = int(paginas)
+        except ValueError:
+            raise ValueError("O número de páginas deve ser um número inteiro.")
+    
+        if paginas <= 0:
+            raise ValueError("O número de páginas deve ser maior que zero.")
+        # 4. Ano: opcional, mas não pode ser no futuro (RN01)
+        if ano_publicacao:
+            try:
+                ano_publicacao = int(ano_publicacao)
+            except ValueError:
+                raise ValueError("O ano de publicação deve ser um número inteiro.")
+    
+            if ano_publicacao > date.today().year:
+                raise ValueError("O ano de publicação não pode ser no futuro.")
+        else:
+            ano_publicacao = None
+
+        return titulo, autor, paginas, ano_publicacao
+
+
+
 
 
 
