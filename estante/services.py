@@ -1,22 +1,16 @@
 from datetime import date
 
-from estante.repository import (
-    buscar_livro_por_id,
-    buscar_livros,
-    excluir_livro,
-    inserir_livros,
-    listar_livros,
-)
+import estante.repository
 
 
 def cadastrar_livros(titulo, autor, paginas, ano_publicacao=None):
     """Valida os dados e cadastra o livro. Depois, devolve o ID gerado."""
     titulo, autor, paginas, ano_publicacao = validar_dados_livro(titulo, autor, paginas, ano_publicacao)
-    return inserir_livros(titulo, autor, paginas, ano_publicacao)
+    return estante.repository.inserir_livros(titulo, autor, paginas, ano_publicacao)
 
 def obter_livros():
     """Devolve todos os livros."""
-    return listar_livros()
+    return estante.repository.listar_livros()
 
 
 def remover_livro(livro_id):
@@ -26,7 +20,7 @@ def remover_livro(livro_id):
     except ValueError:
         raise ValueError("O id deve ser um número inteiro.")
 
-    apagados = excluir_livro(livro_id)
+    apagados = estante.repository.excluir_livro(livro_id)
     if apagados == 0:
         raise ValueError("Nenhum livro encontrado com esse id.")
 
@@ -38,7 +32,7 @@ def obter_detalhes_do_livro(livro_id):
     except ValueError:
         raise ValueError("O id deve ser um número inteiro.")
         
-    detalhes = buscar_livro_por_id(livro_id)
+    detalhes = estante.repository.buscar_livro_por_id(livro_id)
     if detalhes is None:
         raise ValueError("Nenhum livro encontrado com esse id.")
 
@@ -50,11 +44,22 @@ def buscar_livros_por_termo(termo):
     if not termo:
         raise ValueError("Nenhum termo digitado.")
     
-    return buscar_livros(termo)
+    return estante.repository.buscar_livros(termo)
 
 
-def editar_dados_do_livro(titulo, autor, paginas, ano_publicacao=None):
-    pass
+def editar_livro(livro_id, titulo, autor, paginas, ano_publicacao):
+    """Valida e atualiza o livro pelo id. Dá erro se o id for inválido, os dados forem inválidos ou o livro não existir."""
+    try:
+        livro_id = int(livro_id)
+    except ValueError:
+        raise ValueError("O id deve ser um número inteiro.")
+
+    titulo, autor, paginas, ano_publicacao = validar_dados_livro(titulo, autor, paginas, ano_publicacao)
+
+    atualizacao = estante.repository.atualizar_livro(livro_id, titulo, autor, paginas, ano_publicacao)
+    if atualizacao == 0:
+        raise ValueError("Nenhum livro encontrado com esse id.")
+
 
 
 def validar_dados_livro(titulo, autor, paginas, ano_publicacao):

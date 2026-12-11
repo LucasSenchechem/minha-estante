@@ -5,6 +5,7 @@ import pytest
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
+    editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
     remover_livro,
@@ -128,5 +129,35 @@ def test_busca_sem_resultado():
 def test_recusa_busca_vazia():
     with pytest.raises(ValueError, match="Nenhum termo digitado."):
         buscar_livros_por_termo("  ")
+
+
+def test_edita_livro_existente():
+    livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    editar_livro(livro_id, "Dom Casmurro", "Chapeuzinho Vermelho", "6767", "")
+    detalhes = obter_detalhes_do_livro(livro_id)
+    assert detalhes == (livro_id, "Dom Casmurro", "Chapeuzinho Vermelho", 6767, None)
+
+
+def test_recusa_editar_id_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado"):
+        editar_livro("67", "Dom Casmurro", "Chapeuzinho Vermelho", "6767", "")
+
+
+def test_recusa_editar_id_nao_numerico():
+    with pytest.raises(ValueError, match="O id deve ser um número inteiro"):
+            editar_livro("abc","Cronicas de Narnia", "Machado de Assis", "256", "")
+
+
+def test_recusa_editar_com_titulo_vazio():
+    livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    with pytest.raises(ValueError, match="O título é obrigatório."):
+        editar_livro("8", "", "Machado de Assis", "256", "")
+
+    assert obter_detalhes_do_livro(livro_id) == (livro_id, "Dom Casmurro", "Machado de Assis", 256, None)
+
+
+
+    
+
 
     
