@@ -68,3 +68,15 @@ def buscar_livros(termo):
     conexao.close()
     return resultado
 
+
+def atualizar_livro(livro_id, titulo, autor, paginas, ano_publicacao):
+    """Atualiza o livro pelo id. Devolve quantas linhas foram alteradas."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("UPDATE livros SET titulo = ?, autor = ?, paginas = ?, ano_publicacao = ? WHERE id = ?", (titulo, autor, paginas, ano_publicacao, livro_id))
+        
+    conexao.commit()
+    alterados = cursor.rowcount
+    conexao.close()
+    return alterados
+

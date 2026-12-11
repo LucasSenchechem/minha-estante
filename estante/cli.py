@@ -2,6 +2,7 @@
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
+    editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
     remover_livro,
@@ -41,6 +42,7 @@ def executar():
         print("3 - Remover livro")
         print("4 - Ver detalhes do livro")
         print("5 - Buscar livro")
+        print("6 - Editar livro")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -53,6 +55,8 @@ def executar():
             menu_detalhes()
         elif opcao == "5":
             menu_buscar()
+        elif opcao == "6":
+            menu_editar()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -97,21 +101,24 @@ def menu_buscar():
                    print(f"[{livro_id}] {titulo}, de {autor} ({paginas} págs., {ano or '-'})")
         except ValueError as error:
             print(f"Erro ao buscar: {error}")
+
+
+def menu_editar():
+    try:
+        print("\n--- Editar livro ---")
+        livro_id = input("id do livro: ")
+        titulo = input("Título: ")
+        autor = input("Autor: ")
+        paginas = input("Páginas: ")
+        ano_publicacao = input("Ano de publicação: ")
+        editar_livro(livro_id, titulo, autor, paginas, ano_publicacao)
+        print("Livro atualizado com sucesso!\n")
+
+    
+    
+    except ValueError as error:
+        print(f"Erro ao editar: {error}") 
+    
+
            
            
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
