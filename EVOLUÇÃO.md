@@ -46,3 +46,6 @@ Não deu tempo de novo de escrever, estou escrevendo um dia depois, mas implemen
 Estou deixando para trabalhar no projeto so na ultima hora do meu trabalho, lado bom é que ela passa rápido dai kkkkkk, mas lado ruim que eu faco tudo correndo e não aproveito direito, para amanha, vou fazer isso antes.
 
 Hoje, trabalhei o RF07 que consiste em buscar por termos os livros, tanto autor como título, usei o LIKE do SQL, fiz 3 testes, editei o repository e o cli e fiz o menu, nao testei por mim mesmo, mas faco isso amanha.
+
+### 11/12/2026
+hoje eu fiz o RF04, que consistia em editar um livro ja cadastrado. Confesso que não foi facil, mexe com muitas coisas, muitos parâmetros dentro das funções e deu muitos erros dentro do meu código. Mas é isso, vivendo e aprendendo!
