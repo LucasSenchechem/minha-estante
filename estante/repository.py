@@ -54,3 +54,17 @@ def buscar_livro_por_id(livro_id):
     conexao.close()
     return detalhes
 
+
+def buscar_livros(termo):
+    """Devolve os livros buscados"""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    
+    padrao = f"%{termo}%"
+    cursor.execute("SELECT id, titulo, autor, paginas, ano_publicacao FROM livros WHERE titulo LIKE ? OR autor LIKE ? ORDER BY titulo", (padrao, padrao))
+    
+    
+    resultado = cursor.fetchall()
+    conexao.close()
+    return resultado
+

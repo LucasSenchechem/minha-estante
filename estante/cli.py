@@ -1,5 +1,6 @@
 
 from estante.services import (
+    buscar_livros_por_termo,
     cadastrar_livros,
     obter_detalhes_do_livro,
     obter_livros,
@@ -39,6 +40,7 @@ def executar():
         print("2 - Listar livros")
         print("3 - Remover livro")
         print("4 - Ver detalhes do livro")
+        print("5 - Buscar livro")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -49,6 +51,8 @@ def executar():
             menu_remover()
         elif opcao == "4":
             menu_detalhes()
+        elif opcao == "5":
+            menu_buscar()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -78,7 +82,26 @@ def menu_detalhes():
         print(f"Páginas: {paginas}")
         print(f"Ano de publicação: {ano or '-'}")
     except ValueError as error:
-        print(f"Erro ao obter detalhes: {error}")    
+        print(f"Erro ao obter detalhes: {error}") 
+
+
+def menu_buscar():
+        print("\n--- Buscar Livro ---")
+        try:
+            termo = input("Termo para pesquisa: ")
+            busca = buscar_livros_por_termo(termo)
+            if not busca:
+               print("Nenhum livro encontrado.")
+            else:
+               for livro_id, titulo, autor, paginas, ano in busca:
+                   print(f"[{livro_id}] {titulo}, de {autor} ({paginas} págs., {ano or '-'})")
+        except ValueError as error:
+            print(f"Erro ao buscar: {error}")
+           
+           
+
+
+
         
 
 

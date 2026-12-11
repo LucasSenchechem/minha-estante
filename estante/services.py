@@ -2,6 +2,7 @@ from datetime import date
 
 from estante.repository import (
     buscar_livro_por_id,
+    buscar_livros,
     excluir_livro,
     inserir_livros,
     listar_livros,
@@ -75,4 +76,14 @@ def obter_detalhes_do_livro(livro_id):
         raise ValueError("Nenhum livro encontrado com esse id.")
 
     return detalhes
+
+
+def buscar_livros_por_termo(termo):
+    termo = termo.strip()
+    if not termo:
+        raise ValueError("Nenhum termo digitado.")
+    
+    return buscar_livros(termo)
+
+
 
