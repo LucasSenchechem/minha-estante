@@ -41,3 +41,8 @@ Hoje, assinei o meu Claude Code próprio, espero que me auxilie ainda mais nesse
 
 ### 09/12/2026
 Não deu tempo de novo de escrever, estou escrevendo um dia depois, mas implementei a funcao de ver detalhes do livro no menu, usando o repository e o cli. Foi mais tranquilo, estou pegando o jeito.
+
+### 10/12/2026
+Estou deixando para trabalhar no projeto so na ultima hora do meu trabalho, lado bom é que ela passa rápido dai kkkkkk, mas lado ruim que eu faco tudo correndo e não aproveito direito, para amanha, vou fazer isso antes.
+
+Hoje, trabalhei o RF07 que consiste em buscar por termos os livros, tanto autor como título, usei o LIKE do SQL, fiz 3 testes, editei o repository e o cli e fiz o menu, nao testei por mim mesmo, mas faco isso amanha.
