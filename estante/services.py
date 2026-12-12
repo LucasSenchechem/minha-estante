@@ -6,6 +6,9 @@ import estante.repository
 def cadastrar_livros(titulo, autor, paginas, ano_publicacao=None):
     """Valida os dados e cadastra o livro. Depois, devolve o ID gerado."""
     titulo, autor, paginas, ano_publicacao = validar_dados_livro(titulo, autor, paginas, ano_publicacao)
+    existente = estante.repository.buscar_livro_por_titulo(titulo)
+    if existente is not None:
+        raise ValueError("Já existe um livro com esse título.")
     return estante.repository.inserir_livros(titulo, autor, paginas, ano_publicacao)
 
 def obter_livros():
@@ -97,6 +100,13 @@ def validar_dados_livro(titulo, autor, paginas, ano_publicacao):
             ano_publicacao = None
 
         return titulo, autor, paginas, ano_publicacao
+
+
+
+
+
+
+
 
 
 

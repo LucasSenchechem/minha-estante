@@ -80,3 +80,16 @@ def atualizar_livro(livro_id, titulo, autor, paginas, ano_publicacao):
     conexao.close()
     return alterados
 
+
+def buscar_livro_por_titulo(titulo):
+    """Devolve o livro buscado pelo título (sem diferenciar maiúsculas), ou None."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("SELECT id, titulo, autor, paginas, ano_publicacao FROM livros WHERE LOWER(titulo) = LOWER(?)", (titulo,))
+
+    livro = cursor.fetchone()
+    conexao.close()
+    return livro
+
+
+

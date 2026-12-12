@@ -151,12 +151,29 @@ def test_recusa_editar_id_nao_numerico():
 def test_recusa_editar_com_titulo_vazio():
     livro_id = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
     with pytest.raises(ValueError, match="O título é obrigatório."):
-        editar_livro("8", "", "Machado de Assis", "256", "")
+        editar_livro(livro_id, "", "Machado de Assis", "256", "")
 
     assert obter_detalhes_do_livro(livro_id) == (livro_id, "Dom Casmurro", "Machado de Assis", 256, None)
 
 
+def test_recusa_cadastro_duplicado():
+    cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    with pytest.raises(ValueError, match="Já existe um livro com esse título."):
+        cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+        assert len(obter_livros()) == 1
 
+def test_recusa_duplicado_com_maiusculas_e_espacos():
+    cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    with pytest.raises(ValueError, match="Já existe um livro com esse título."):
+        cadastrar_livros("  dom Casmurro   ", "Machado de Assis", "256", "")
+    assert len(obter_livros()) == 1
+
+def test_permite_titulos_diferentes():
+    cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "")
+    cadastrar_livros("Memórias do Subsolo", "Dostoievisky", "67", "")
+    
+    assert len(obter_livros()) == 2
+           
     
 
 
