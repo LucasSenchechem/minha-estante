@@ -49,3 +49,6 @@ Hoje, trabalhei o RF07 que consiste em buscar por termos os livros, tanto autor 
 
 ### 11/12/2026
 hoje eu fiz o RF04, que consistia em editar um livro ja cadastrado. Confesso que não foi facil, mexe com muitas coisas, muitos parâmetros dentro das funções e deu muitos erros dentro do meu código. Mas é isso, vivendo e aprendendo!
+
+### 12/12/2026
+Hoje é sábado, peguei algo leve pra fazer, fiz o RF06, onde não deixa dois livros serem cadastrados com o mesmo título. Foi rapidinho até, não precisei mexer no Cli.py, mas me bati na parte dos testes.
