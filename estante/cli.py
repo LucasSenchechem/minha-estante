@@ -20,7 +20,7 @@ def menu_cadastrar():
         novo_id = cadastrar_livros(titulo, autor, paginas, ano)
         print(f"Livro cadastrado com Id: {novo_id}.")
     except ValueError as error:
-        print(f"erro de cadastramento: {error}.")
+        print(f"erro de cadastramento: {error}")
 
 
 def menu_listar():
