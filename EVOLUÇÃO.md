@@ -52,3 +52,6 @@ hoje eu fiz o RF04, que consistia em editar um livro ja cadastrado. Confesso que
 
 ### 12/12/2026
 Hoje é sábado, peguei algo leve pra fazer, fiz o RF06, onde não deixa dois livros serem cadastrados com o mesmo título. Foi rapidinho até, não precisei mexer no Cli.py, mas me bati na parte dos testes.
+
+### 14/12/2026
+Hoje eu fiz o RF08: começar uma leitura. A sintaxe hoje foi bem tranquila, fiz as 4 etapasÇ repository, services, tests_services e o cli. A maior mudança foi mexer com datas usando o _dataimport_. Mas, de resto, foi um dia tranquilo, muito legal ver minha evolução no Python, usando funções, try and except etc.
