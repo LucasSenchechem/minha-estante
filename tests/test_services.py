@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -8,6 +8,7 @@ from estante.services import (
     editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
+    registrar_inicio,
     remover_livro,
 )
 
@@ -173,6 +174,41 @@ def test_permite_titulos_diferentes():
     cadastrar_livros("Memórias do Subsolo", "Dostoievisky", "67", "")
     
     assert len(obter_livros()) == 2
+
+
+def test_registra_inicio_com_data_valida():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "01/12/2026")
+
+
+def test_aceita_inicio_hoje():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    hoje = date.today()
+    registrar_inicio(livro_id, hoje.strftime("%d/%m/%Y"))
+
+    assert len(obter_livros()) == 1
+
+
+def test_recusa_inicio_no_futuro():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    with pytest.raises(ValueError, match="A data de início não pode ser no futuro."):
+        amanha = date.today() + timedelta(days=1)
+        registrar_inicio(livro_id, amanha.strftime("%d/%m/%Y"))
+    assert len(obter_livros()) == 1
+
+
+def test_recusa_data_em_formato_invalido():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    with pytest.raises(ValueError, match="Data inválida. Use o formato DD/MM/AAAA."):
+        registrar_inicio(livro_id, "2026-12-01")
+    assert len(obter_livros()) == 1
+
+
+def test_recusa_inicio_em_livro_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado"):
+        registrar_inicio("67", "26/11/2026")
+        
+
            
     
 

@@ -92,4 +92,14 @@ def buscar_livro_por_titulo(titulo):
     return livro
 
 
+def registrar_inicio_leitura(livro_id, data_inicio):
+    """Grava a data de início da leitura do livro. Devolve quantas linhas foram alteradas."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("UPDATE livros SET data_inicio = ? WHERE id = ?", (data_inicio, livro_id))
+    conexao.commit()
+    inicio = cursor.rowcount
+    conexao.close()
+    return inicio
+
 
