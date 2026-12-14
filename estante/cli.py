@@ -5,6 +5,7 @@ from estante.services import (
     editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
+    registrar_inicio,
     remover_livro,
 )
 
@@ -43,6 +44,7 @@ def executar():
         print("4 - Ver detalhes do livro")
         print("5 - Buscar livro")
         print("6 - Editar livro")
+        print("7 - Iniciar leitura")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -57,6 +59,8 @@ def executar():
             menu_buscar()
         elif opcao == "6":
             menu_editar()
+        elif opcao == "7":
+            menu_iniciar_leitura()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -113,12 +117,18 @@ def menu_editar():
         ano_publicacao = input("Ano de publicação: ")
         editar_livro(livro_id, titulo, autor, paginas, ano_publicacao)
         print("Livro atualizado com sucesso!\n")
-
-    
-    
     except ValueError as error:
         print(f"Erro ao editar: {error}") 
+
+
+def menu_iniciar_leitura():
+    try:
+        print("--- Registrar início da leitura ---\n")
+        livro_id = input("Escreva o id do livro: ")
+        data = input("Data de início (DD/MM/AAAA): ")
+        registrar_inicio(livro_id, data)
+        print("Leitura cadastrada com sucesso!")
+    except ValueError as error:
+        print(f"Erro ao iniciar a leitura: {error}")
     
 
-           
-           
