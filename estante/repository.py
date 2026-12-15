@@ -103,3 +103,22 @@ def registrar_inicio_leitura(livro_id, data_inicio):
     return inicio
 
 
+def registrar_fim_leitura(livro_id, data_fim):
+    """Grava a data de fim da leitura do livro. Devolve quantas linhas foram alteradas."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("UPDATE livros SET data_fim = ? WHERE id = ?", (data_fim, livro_id))
+    conexao.commit()
+    fim = cursor.rowcount
+    conexao.close()
+    return fim
+
+
+def buscar_datas_leitura(livro_id):
+    """Devolve (data_inicio, data_fim) do livro, ou None se o id não existir."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    cursor.execute("SELECT data_inicio, data_fim FROM livros WHERE id = ?", (livro_id,))
+    datas = cursor.fetchone()
+    conexao.close()
+    return datas

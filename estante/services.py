@@ -128,3 +128,30 @@ def registrar_inicio(livro_id, data_texto):
     )
     if registro == 0:
         raise ValueError("Nenhum livro encontrado com esse id.")
+
+
+def registrar_fim(livro_id, data_texto):
+    """Valida o id e a data (DD/MM/AAAA) e grava o fim da leitura. Dá erro se a data for inválida, futura, se o livro não existir, ou se o início não foi registrado ou é posterior ao término."""
+    try:
+        livro_id = int(livro_id)
+    except ValueError:
+        raise ValueError("O id deve ser um número inteiro.")
+    try:
+        data = datetime.strptime(data_texto, "%d/%m/%Y").date()
+    except ValueError:
+        raise ValueError("Data inválida. Use o formato DD/MM/AAAA.")
+    
+    if data > date.today():
+        raise ValueError("A data de fim não pode ser no futuro.")
+    
+    datas = estante.repository.buscar_datas_leitura(livro_id)
+    if datas is None:
+        raise ValueError("Nenhum livro encontrado com esse id.")
+    if datas[0] is None:
+        raise ValueError("Registre a data de início antes do término.")
+    inicio = date.fromisoformat(datas[0])
+    if data < inicio:
+        raise ValueError("A data de término não pode ser anterior à de início.")
+
+    estante.repository.registrar_fim_leitura(livro_id, data.isoformat())
+

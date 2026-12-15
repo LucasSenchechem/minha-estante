@@ -2,12 +2,14 @@ from datetime import date, timedelta
 
 import pytest
 
+from estante.repository import buscar_datas_leitura
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
     editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
+    registrar_fim,
     registrar_inicio,
     remover_livro,
 )
@@ -179,6 +181,7 @@ def test_permite_titulos_diferentes():
 def test_registra_inicio_com_data_valida():
     livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
     registrar_inicio(livro_id, "01/12/2026")
+    assert buscar_datas_leitura(livro_id) == ("2026-12-01", None)
 
 
 def test_aceita_inicio_hoje():
@@ -197,7 +200,7 @@ def test_recusa_inicio_no_futuro():
     assert len(obter_livros()) == 1
 
 
-def test_recusa_data_em_formato_invalido():
+def test_recusa_data_em_formato_invallido():
     livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
     with pytest.raises(ValueError, match="Data inválida. Use o formato DD/MM/AAAA."):
         registrar_inicio(livro_id, "2026-12-01")
@@ -207,6 +210,56 @@ def test_recusa_data_em_formato_invalido():
 def test_recusa_inicio_em_livro_inexistente():
     with pytest.raises(ValueError, match="Nenhum livro encontrado"):
         registrar_inicio("67", "26/11/2026")
+
+
+def test_registra_fim_e_grava_datas():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "15/04/2026")
+    registrar_fim(livro_id, "15/05/2026")
+    assert buscar_datas_leitura(livro_id) == ("2026-04-15", "2026-05-15")
+
+
+def test_aceita_fim_no_mesmo_dia_do_inicio():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "15/04/2026")
+    registrar_fim(livro_id, "15/04/2026")
+    assert buscar_datas_leitura(livro_id) == ("2026-04-15", "2026-04-15")
+
+def test_recusa_fim_sem_inicio():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    with pytest.raises(ValueError, match="Registre a data de início antes do término."):
+        registrar_fim(livro_id, "15/04/2026")
+    assert buscar_datas_leitura(livro_id) == (None, None)
+
+
+def test_recusa_fim_antes_do_inicio():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "10/12/2026")
+    with pytest.raises(ValueError, match="A data de término não pode ser anterior à de início."):
+        registrar_fim(livro_id, "01/12/2026")
+    assert buscar_datas_leitura(livro_id) == ("2026-12-10", None)
+
+
+def test_recusa_fim_no_futuro():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    amanha = date.today() + timedelta(days=1)
+    registrar_inicio(livro_id, "10/12/2026")
+    with pytest.raises(ValueError, match="A data de fim não pode ser no futuro."):    
+        registrar_fim(livro_id, amanha.strftime("%d/%m/%Y"))
+    assert buscar_datas_leitura(livro_id) == ("2026-12-10", None)
+
+
+def test_recusa_fim_em_livro_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado"):
+        registrar_fim(67, "01/12/2026")
+
+
+
+
+
+
+
+
         
 
            
