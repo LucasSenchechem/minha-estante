@@ -5,6 +5,7 @@ from estante.services import (
     editar_livro,
     obter_detalhes_do_livro,
     obter_livros,
+    registrar_fim,
     registrar_inicio,
     remover_livro,
 )
@@ -45,6 +46,7 @@ def executar():
         print("5 - Buscar livro")
         print("6 - Editar livro")
         print("7 - Iniciar leitura")
+        print("8 - Terminar leitura")
         print("0 - Sair")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -61,6 +63,8 @@ def executar():
             menu_editar()
         elif opcao == "7":
             menu_iniciar_leitura()
+        elif opcao == "8":
+            menu_finalizar_leitura()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -94,17 +98,17 @@ def menu_detalhes():
 
 
 def menu_buscar():
-        print("\n--- Buscar Livro ---")
-        try:
-            termo = input("Termo para pesquisa: ")
-            busca = buscar_livros_por_termo(termo)
-            if not busca:
-               print("Nenhum livro encontrado.")
-            else:
-               for livro_id, titulo, autor, paginas, ano in busca:
-                   print(f"[{livro_id}] {titulo}, de {autor} ({paginas} págs., {ano or '-'})")
-        except ValueError as error:
-            print(f"Erro ao buscar: {error}")
+    print("\n--- Buscar Livro ---")
+    try:
+        termo = input("Termo para pesquisa: ")
+        busca = buscar_livros_por_termo(termo)
+        if not busca:
+            print("Nenhum livro encontrado.")
+        else:
+            for livro_id, titulo, autor, paginas, ano in busca:
+                print(f"[{livro_id}] {titulo}, de {autor} ({paginas} págs., {ano or '-'})")
+    except ValueError as error:
+        print(f"Erro ao buscar: {error}")
 
 
 def menu_editar():
@@ -123,12 +127,24 @@ def menu_editar():
 
 def menu_iniciar_leitura():
     try:
-        print("--- Registrar início da leitura ---\n")
+        print("\n--- Registrar início da leitura ---")
         livro_id = input("Escreva o id do livro: ")
         data = input("Data de início (DD/MM/AAAA): ")
         registrar_inicio(livro_id, data)
         print("Leitura cadastrada com sucesso!")
     except ValueError as error:
         print(f"Erro ao iniciar a leitura: {error}")
+
+
+def menu_finalizar_leitura():
+    try:
+        print("\n--- Registrar término da leitura ---")
+        livro_id = input("Escreva o id do livro: ")
+        data = input("Data de término (DD/MM/AAAA): ")
+        registrar_fim(livro_id, data)
+        print(f"Leitura finalizada em {data}!")
+    except ValueError as error:
+        print(f"Erro ao terminar a leitura: {error}")
+
     
 
