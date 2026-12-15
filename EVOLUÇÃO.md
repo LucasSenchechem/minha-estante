@@ -6,7 +6,7 @@ Início do projeto, tive a ideia, comecei a fazer as primeiras etapas, criação
 ### 01/12/2026
 Segundo dia, comecei a configurar meu ambiente, foi muito dificil configurar tudo. Sem a ajude do Claude, nada sairia do papel, aprendi a usar o Terminal do Mac, o Bash, etc. 
 
-Partindo para a parte do código, configurei o Main, a pasta do Database e do Repository. Algumas coisas são muito novas para mim, mas já notei um grane aprendizado ao sair da bolha e me desafiar a fazer algo além das minhas capacidades. Não é facil, está confuso, mas estou vendo que vou conseguir tirar bons ensinos daqui. 
+Partindo para a parte do código, configurei o Main, a pasta do Database e do Repository. Algumas coisas são muito novas para mim, mas já notei um grande aprendizado ao sair da bolha e me desafiar a fazer algo além das minhas capacidades. Não é facil, está confuso, mas estou vendo que vou conseguir tirar bons ensinos daqui. 
 
 Achei legal aprender a fazer commits pelo Bash, a conectar com o "Import" funções de outros códigos dentro do mesmo File, e ver um Banco de Dados trabalhando junto ao código.
 
@@ -55,3 +55,8 @@ Hoje é sábado, peguei algo leve pra fazer, fiz o RF06, onde não deixa dois li
 
 ### 14/12/2026
 Hoje eu fiz o RF08: começar uma leitura. A sintaxe hoje foi bem tranquila, fiz as 4 etapasÇ repository, services, tests_services e o cli. A maior mudança foi mexer com datas usando o _dataimport_. Mas, de resto, foi um dia tranquilo, muito legal ver minha evolução no Python, usando funções, try and except etc.
+
+### 15/12/2026
+Ontem eu fiz o RF08, sobre o inicio de leituras, hoje, fiz o RF09 que termina as leituras, falei para o Claude que eu quero poder calcular quanto tempo demorou essa leitura, vou fazer isso no futuro. Hoje foi tranquilo, única coisa chata foi lidar com datas (foi bem chato). Mas ultimamente tudo tem sido replicacao de código, o que tem me ajudado a decorar sintaxes, poucas coisas diferem de uma funcao para outra.
+
+No mais, tudo tranquilo, quero terminar esse projeto logo e ve-lo pronto para uso.
