@@ -122,3 +122,25 @@ def buscar_datas_leitura(livro_id):
     datas = cursor.fetchone()
     conexao.close()
     return datas
+
+
+def registrar_avaliacao(livro_id, avaliacao):
+    """Registra a nota do livro após o fim da leitura do livro. Devolve quantas linhas foram alteradas."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("UPDATE livros SET avaliacao = ? WHERE id = ?", (avaliacao, livro_id))
+    conexao.commit()
+    nota = cursor.rowcount
+    conexao.close()
+    return nota
+
+
+def buscar_avaliacao(livro_id):
+    """Devolve (avaliacao,) do livro, ou None se o id não existir."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    cursor.execute("SELECT avaliacao FROM livros WHERE id = ?", (livro_id,))
+    nota = cursor.fetchone()
+    conexao.close()
+    return nota
+

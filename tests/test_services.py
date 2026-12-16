@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from estante.repository import buscar_datas_leitura
+from estante.repository import buscar_avaliacao, buscar_datas_leitura
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
@@ -11,6 +11,7 @@ from estante.services import (
     obter_livros,
     registrar_fim,
     registrar_inicio,
+    registrar_nota,
     remover_livro,
 )
 
@@ -241,10 +242,11 @@ def test_recusa_fim_antes_do_inicio():
 
 
 def test_recusa_fim_no_futuro():
-    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", 
+    "141", "1000")
     amanha = date.today() + timedelta(days=1)
     registrar_inicio(livro_id, "10/12/2026")
-    with pytest.raises(ValueError, match="A data de fim não pode ser no futuro."):    
+    with pytest.raises(ValueError, match="A data de fim não pode ser no futuro."):
         registrar_fim(livro_id, amanha.strftime("%d/%m/%Y"))
     assert buscar_datas_leitura(livro_id) == ("2026-12-10", None)
 
@@ -252,6 +254,74 @@ def test_recusa_fim_no_futuro():
 def test_recusa_fim_em_livro_inexistente():
     with pytest.raises(ValueError, match="Nenhum livro encontrado"):
         registrar_fim(67, "01/12/2026")
+
+
+def test_registra_nota_em_livro_lido():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "10/12/2026")
+    registrar_fim(livro_id, "11/12/2026")
+    registrar_nota(livro_id, "5")
+    assert buscar_avaliacao(livro_id) == (5,)
+
+
+def test_aceita_notas_limite():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    livro_id1 = cadastrar_livros("Dom Casmurro", "Machado de Assis", "256", "2000")
+    
+    registrar_inicio(livro_id, "10/12/2026")
+    registrar_fim(livro_id, "11/12/2026")
+    registrar_nota(livro_id, "1")
+    assert buscar_avaliacao(livro_id) == (1,)
+
+    registrar_inicio(livro_id1, "10/11/2026")
+    registrar_fim(livro_id1, "10/12/2026")
+    registrar_nota(livro_id1, "5")
+    assert buscar_avaliacao(livro_id1) == (5,)
+
+
+def test_recusa_nota_fora_do_intervalo():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "10/12/2026")
+    registrar_fim(livro_id, "11/12/2026")
+    with pytest.raises(ValueError, match="A nota precisa ser entre 1 e 5."):
+        registrar_nota(livro_id, "6")
+    assert buscar_avaliacao(livro_id) == (None,)
+
+    with pytest.raises(ValueError, match="A nota precisa ser entre 1 e 5."):
+        registrar_nota(livro_id, "0")
+    assert buscar_avaliacao(livro_id) == (None,)
+
+
+def test_recusa_nota_nao_inteira():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "10/12/2026")
+    registrar_fim(livro_id, "11/12/2026")
+    with pytest.raises(ValueError, match="A nota deve ser um número inteiro."):
+        registrar_nota(livro_id, "abc")
+    assert buscar_avaliacao(livro_id) == (None,)
+
+
+def test_recusa_nota_em_livro_nao_lido():
+    livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
+    registrar_inicio(livro_id, "10/12/2026")
+    with pytest.raises(ValueError, match="Só é possível dar nota a um livro lido."):
+        registrar_nota(livro_id, "3")
+    assert buscar_avaliacao(livro_id) == (None,)
+
+
+def test_recusa_nota_em_livro_inexistente():
+    with pytest.raises(ValueError, match="Nenhum livro encontrado com esse id."):
+        registrar_nota("999", "5")
+
+
+
+
+
+
+
+
+
+
 
 
 

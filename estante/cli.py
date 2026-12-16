@@ -7,6 +7,7 @@ from estante.services import (
     obter_livros,
     registrar_fim,
     registrar_inicio,
+    registrar_nota,
     remover_livro,
 )
 
@@ -39,15 +40,16 @@ def menu_listar():
 def executar():
     while True:
         print("\n=== MINHA ESTANTE ===")
-        print("1 - Cadastrar livro")
-        print("2 - Listar livros")
-        print("3 - Remover livro")
-        print("4 - Ver detalhes do livro")
-        print("5 - Buscar livro")
-        print("6 - Editar livro")
-        print("7 - Iniciar leitura")
-        print("8 - Terminar leitura")
-        print("0 - Sair")
+        print("1 - Cadastrar livro.")
+        print("2 - Listar livros.")
+        print("3 - Remover livro.")
+        print("4 - Ver detalhes do livro.")
+        print("5 - Buscar livro.")
+        print("6 - Editar livro.")
+        print("7 - Iniciar leitura.")
+        print("8 - Terminar leitura.")
+        print("9 - Dar nota ao livro.")
+        print("0 - Sair.")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
             menu_cadastrar()
@@ -65,6 +67,8 @@ def executar():
             menu_iniciar_leitura()
         elif opcao == "8":
             menu_finalizar_leitura()
+        elif opcao == "9":
+            menu_avaliar_livro()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -145,6 +149,17 @@ def menu_finalizar_leitura():
         print(f"Leitura finalizada em {data}!")
     except ValueError as error:
         print(f"Erro ao terminar a leitura: {error}")
+
+
+def menu_avaliar_livro():
+    try:
+        print("\n--- Registrar nota do livro ---") 
+        livro_id = input("Escreva o id do livro: ")
+        nota = input("Escreva a nota para o livro (1 a 5): ")
+        registrar_nota(livro_id, nota)
+        print(f"Nota do livro registrada: {nota}.")
+    except ValueError as error:
+        print(f"Erro ao registrar a nota: {error}")
 
     
 
