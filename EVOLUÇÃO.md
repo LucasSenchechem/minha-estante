@@ -60,3 +60,8 @@ Hoje eu fiz o RF08: começar uma leitura. A sintaxe hoje foi bem tranquila, fiz 
 Ontem eu fiz o RF08, sobre o inicio de leituras, hoje, fiz o RF09 que termina as leituras, falei para o Claude que eu quero poder calcular quanto tempo demorou essa leitura, vou fazer isso no futuro. Hoje foi tranquilo, única coisa chata foi lidar com datas (foi bem chato). Mas ultimamente tudo tem sido replicacao de código, o que tem me ajudado a decorar sintaxes, poucas coisas diferem de uma funcao para outra.
 
 No mais, tudo tranquilo, quero terminar esse projeto logo e ve-lo pronto para uso.
+
+### 16/12/2026
+Hoje fiz o RF10, dar notas aos livros. A parte que eu mais tive que prestar atenção hoje era as _Bussines Rules_ do meu projeto. Livros só podiam ter notas de 1 a 5, só leituras terminadas podiam ter notas atribuídas e de resto, tudo replicação de código.
+
+Estou decorando as sintaxes, estou tendo cada vez menos erros, e gostando muito de resultado. Bora para mais!
