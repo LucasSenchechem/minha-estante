@@ -155,3 +155,27 @@ def registrar_fim(livro_id, data_texto):
 
     estante.repository.registrar_fim_leitura(livro_id, data.isoformat())
 
+
+def registrar_nota(livro_id, nota_texto):
+    """Valida o id e a nota (1 a 5) e grava a avaliação. Dá erro se 
+    a nota for inválida, se o livro não existir ou se ainda não 
+    foi lido."""
+    try:
+        livro_id = int(livro_id)
+    except ValueError:
+        raise ValueError("O id deve ser um número inteiro.")
+    try:
+        nota = int(nota_texto)
+    except ValueError:
+        raise ValueError("A nota deve ser um número inteiro.")
+    if not 1 <= nota <= 5:
+        raise ValueError("A nota precisa ser entre 1 e 5.")
+    datas = estante.repository.buscar_datas_leitura(livro_id)
+    if datas is None:
+        raise ValueError("Nenhum livro encontrado com esse id.")
+    if datas[1] is None:
+        raise ValueError("Só é possível dar nota a um livro lido.")
+    estante.repository.registrar_avaliacao(livro_id, nota)
+
+    
+
