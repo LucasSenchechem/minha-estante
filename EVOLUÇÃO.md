@@ -65,3 +65,8 @@ No mais, tudo tranquilo, quero terminar esse projeto logo e ve-lo pronto para us
 Hoje fiz o RF10, dar notas aos livros. A parte que eu mais tive que prestar atenção hoje era as _Bussines Rules_ do meu projeto. Livros só podiam ter notas de 1 a 5, só leituras terminadas podiam ter notas atribuídas e de resto, tudo replicação de código.
 
 Estou decorando as sintaxes, estou tendo cada vez menos erros, e gostando muito de resultado. Bora para mais!
+
+### 17/12/2026
+Cara, hoje foi dificil. Fiz a parte das estatísticas, e para variar, os testes me pegaram de jeito. Me bati muito, errei muito, mas deu pra aprender bastante.
+Hoje, usei o SQL para fazer "contas" para mim: quantos livros cadastrados, quantas paginas lidas no total, nota media dos livros etc. Essa parte foi tranquila, sinto certa facilidade em mexer com SQL.
+Pretendo fazer mais coisas ainda no dia de hoje, mas caso não faca, esse foi o dia de hoje, ja foi um longo dia.
