@@ -8,6 +8,7 @@ from estante.services import (
     cadastrar_livros,
     editar_livro,
     obter_detalhes_do_livro,
+    obter_estatisticas,
     obter_livros,
     registrar_fim,
     registrar_inicio,
@@ -314,26 +315,45 @@ def test_recusa_nota_em_livro_inexistente():
         registrar_nota("999", "5")
 
 
+def cadastrar_lido(titulo, paginas, nota=None):
+    """Ajuda dos testes: cadastra um livro e o marca como lido (e avaliado, se tiver nota)."""
+    livro_id = cadastrar_livros(titulo, "Autor Teste", paginas, "")
+    registrar_inicio(livro_id, "01/12/2026")
+    registrar_fim(livro_id, "05/12/2026")
+    if nota is not None:
+        registrar_nota(livro_id, nota)
+    return livro_id
+
+def test_estatisticas_estante_vazia():
+    estatisticas = obter_estatisticas()
+    assert estatisticas == {"total": 0, "lidos": 0, "paginas": 0, "media": None}
+
+def test_estatisticas_contam_so_livros_lidos():
+    livro_id = cadastrar_lido("Arte da Guerra", "100",)
+    
+    cadastrar_livros("Sociedade do Cansaco", "Han", "141", "1000")
+    registrar_inicio(livro_id, "26/01/2026")
+
+    cadastrar_livros("Biblia", "Jesus", "141", "1000")
+
+    estatisticas = obter_estatisticas()
+    assert estatisticas == {"total": 3, "lidos": 1, "paginas": 100, "media": None}
+
+
+def test_estatisticas_media_ignora_sem_nota_e_arredonda():
+    cadastrar_lido("Biblia", "1000", "5")
+    cadastrar_lido("Arte da Guerra", "120", "4")
+    cadastrar_lido("Pai rico, Pai pobre", "200", "4")
+    cadastrar_lido("O peregrino", "200",)
+
+    estatistica = obter_estatisticas()
+    assert estatistica == {"total": 4, "lidos": 4, "paginas": 1520, "media": 4.3}
+
+
+       
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
-           
     
 
 
-    

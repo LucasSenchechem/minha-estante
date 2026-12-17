@@ -144,3 +144,16 @@ def buscar_avaliacao(livro_id):
     conexao.close()
     return nota
 
+
+def buscar_estatisticas():
+    """Devolve (total de livros, livros lidos, páginas lidas, média das notas)."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    cursor.execute("SELECT COUNT(*) FROM livros")
+    total = cursor.fetchone()[0]
+    
+    cursor.execute("SELECT COUNT(*), SUM(paginas), AVG(avaliacao) FROM livros WHERE data_fim IS NOT NULL")
+    lidos, paginas, media = cursor.fetchone()
+    conexao.close()
+    return total, lidos, paginas, media
+

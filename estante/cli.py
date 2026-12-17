@@ -4,6 +4,7 @@ from estante.services import (
     cadastrar_livros,
     editar_livro,
     obter_detalhes_do_livro,
+    obter_estatisticas,
     obter_livros,
     registrar_fim,
     registrar_inicio,
@@ -49,6 +50,7 @@ def executar():
         print("7 - Iniciar leitura.")
         print("8 - Terminar leitura.")
         print("9 - Dar nota ao livro.")
+        print("10 - Estatísticas.")
         print("0 - Sair.")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -69,6 +71,8 @@ def executar():
             menu_finalizar_leitura()
         elif opcao == "9":
             menu_avaliar_livro()
+        elif opcao == "10":
+            menu_estatisticas()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -161,5 +165,13 @@ def menu_avaliar_livro():
     except ValueError as error:
         print(f"Erro ao registrar a nota: {error}")
 
-    
+
+def menu_estatisticas():
+    print("\n--- Estatísticas ---")
+    estatisticas = obter_estatisticas()
+    print(f"Livros cadastrados: {estatisticas['total']}")
+    print(f"Livros lidos: {estatisticas['lidos']}")
+    print(f"Total de páginas lidas : {estatisticas['paginas']}")
+    print(f"Média da nota dos livros lidos: {estatisticas['media'] or '-'}")
+
 
