@@ -177,5 +177,20 @@ def registrar_nota(livro_id, nota_texto):
         raise ValueError("Só é possível dar nota a um livro lido.")
     estante.repository.registrar_avaliacao(livro_id, nota)
 
+
+def obter_estatisticas():
+    """Devolve as estatísticas da estante num dicionário: total, lidos, paginas (0 se nenhum lido) e media (arredondada, ou None se não houver notas)."""
+    total, lidos, paginas, media = estante.repository.buscar_estatisticas()
+    if paginas is None:
+        paginas = 0
+    if media is not None:
+        media = round(media,1)
+    return {
+        "total": total,
+        "lidos": lidos,
+        "paginas": paginas,
+        "media": media,
+    }
+
     
 
