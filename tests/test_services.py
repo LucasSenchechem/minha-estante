@@ -217,15 +217,18 @@ def test_recusa_inicio_em_livro_inexistente():
 def test_registra_fim_e_grava_datas():
     livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
     registrar_inicio(livro_id, "15/04/2026")
-    registrar_fim(livro_id, "15/05/2026")
+    dias = registrar_fim(livro_id, "15/05/2026")
     assert buscar_datas_leitura(livro_id) == ("2026-04-15", "2026-05-15")
+    assert dias == 31
 
 
 def test_aceita_fim_no_mesmo_dia_do_inicio():
     livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
     registrar_inicio(livro_id, "15/04/2026")
-    registrar_fim(livro_id, "15/04/2026")
+    dias = registrar_fim(livro_id, "15/04/2026")
     assert buscar_datas_leitura(livro_id) == ("2026-04-15", "2026-04-15")
+    assert dias == 1
+
 
 def test_recusa_fim_sem_inicio():
     livro_id = cadastrar_livros("A Arte da Guerra", "Sun Tzu", "141", "1000")
