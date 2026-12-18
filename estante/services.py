@@ -131,7 +131,7 @@ def registrar_inicio(livro_id, data_texto):
 
 
 def registrar_fim(livro_id, data_texto):
-    """Valida o id e a data (DD/MM/AAAA) e grava o fim da leitura. Dá erro se a data for inválida, futura, se o livro não existir, ou se o início não foi registrado ou é posterior ao término."""
+    """Valida o id e a data (DD/MM/AAAA) e grava o fim da leitura. Dá erro se a data for inválida, futura, se o livro não existir, ou se o início não foi registrado ou é posterior ao término. Devolve quantos dias a leitura levou, contando o dia de início e término"""
     try:
         livro_id = int(livro_id)
     except ValueError:
@@ -154,6 +154,9 @@ def registrar_fim(livro_id, data_texto):
         raise ValueError("A data de término não pode ser anterior à de início.")
 
     estante.repository.registrar_fim_leitura(livro_id, data.isoformat())
+
+    dias = (data - inicio).days + 1
+    return dias
 
 
 def registrar_nota(livro_id, nota_texto):
@@ -191,6 +194,9 @@ def obter_estatisticas():
         "paginas": paginas,
         "media": media,
     }
+
+
+
 
     
 

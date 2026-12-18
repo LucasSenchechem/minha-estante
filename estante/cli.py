@@ -149,8 +149,9 @@ def menu_finalizar_leitura():
         print("\n--- Registrar término da leitura ---")
         livro_id = input("Escreva o id do livro: ")
         data = input("Data de término (DD/MM/AAAA): ")
-        registrar_fim(livro_id, data)
-        print(f"Leitura finalizada em {data}!")
+        dias = registrar_fim(livro_id, data)
+        palavra = "dia" if dias == 1 else "dias"
+        print(f"Leitura finalizada em {data}! Você levou {dias} {palavra}.")
     except ValueError as error:
         print(f"Erro ao terminar a leitura: {error}")
 
@@ -171,7 +172,7 @@ def menu_estatisticas():
     estatisticas = obter_estatisticas()
     print(f"Livros cadastrados: {estatisticas['total']}")
     print(f"Livros lidos: {estatisticas['lidos']}")
-    print(f"Total de páginas lidas : {estatisticas['paginas']}")
+    print(f"Total de páginas lidas: {estatisticas['paginas']}")
     print(f"Média da nota dos livros lidos: {estatisticas['media'] or '-'}")
 
 
