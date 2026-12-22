@@ -6,10 +6,12 @@ from estante.repository import buscar_avaliacao, buscar_datas_leitura
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
+    definir_meta,
     editar_livro,
     obter_detalhes_do_livro,
     obter_estatisticas,
     obter_livros,
+    obter_progresso_meta,
     registrar_fim,
     registrar_inicio,
     registrar_nota,
@@ -351,6 +353,63 @@ def test_estatisticas_media_ignora_sem_nota_e_arredonda():
 
     estatistica = obter_estatisticas()
     assert estatistica == {"total": 4, "lidos": 4, "paginas": 1520, "media": 4.3}
+
+
+def test_progresso_sem_meta():
+    cadastrar_lido("Arte da Guerra", "120", "4")
+    progresso = obter_progresso_meta(2026)
+    assert progresso == {"ano": 2026, "meta": None , "lidos": 1, "faltam": None}
+
+
+def test_define_meta_e_mostra_progresso():
+    definir_meta("12", 2026)
+    cadastrar_lido("Arte da Guerra", "120", "4")
+    cadastrar_lido("Pai rico, Pai pobre", "200", "4")
+    cadastrar_lido("O peregrino", "200",)
+    meta = obter_progresso_meta(2026)
+
+    assert meta == {"ano": 2026, "meta": 12 , "lidos": 3, "faltam": 9}
+
+    
+def test_conta_so_lidos_do_ano():
+    cadastrar_lido("O peregrino", "200",)
+    livro_id = cadastrar_livros("Biblia", "Jesus", "141", "1000")
+    registrar_inicio(livro_id, "26/01/2025")
+    registrar_fim(livro_id, "05/12/2025")
+    livro_id1 = cadastrar_livros("Sociedade do Cansaco", "Han", "141", "1000")
+    registrar_inicio(livro_id1, "26/01/2026")
+    progresso = obter_progresso_meta(2026)
+    assert progresso == {"ano": 2026, "meta": None, "lidos": 1,"faltam": None }
+
+
+def test_meta_batida_faltam_zero():
+    cadastrar_lido("Biblia", "1000", "5")
+    cadastrar_lido("Arte da Guerra", "120", "4")
+    definir_meta("1", 2026)
+    progresso = obter_progresso_meta(2026)
+    assert progresso == {"ano": 2026, "meta": 1, "lidos": 2,"faltam": 0 }
+
+
+def test_redefinir_meta_substitui():
+    definir_meta("12", 2026)
+    definir_meta("20", 2026)
+    progresso = obter_progresso_meta(2026)
+    assert progresso["meta"] == 20
+
+
+def test_recusa_meta_invalida():
+    with pytest.raises(ValueError, match="O número deve ser um valor inteiro."):
+        definir_meta("abc", 2026)
+    with pytest.raises(ValueError, match="A meta deve ser maior que zero."):
+            definir_meta("0", 2026)
+    
+    assert obter_progresso_meta(2026)["meta"] is None
+
+
+def test_recusa_ano_invalido():
+     with pytest.raises(ValueError, match="O ano deve ser um número inteiro."):    
+        definir_meta("12", "abc")
+
 
 
        

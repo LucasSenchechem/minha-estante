@@ -27,5 +27,11 @@ def criar_tabelas():
         )
     """)
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS metas (
+            ano INTEGER PRIMARY KEY,
+            quantidade INTEGER NOT NULL CHECK (quantidade > 0)
+        )
+    """)
     conexao.commit()
     conexao.close()
