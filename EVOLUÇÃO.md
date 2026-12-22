@@ -70,3 +70,7 @@ Estou decorando as sintaxes, estou tendo cada vez menos erros, e gostando muito 
 Cara, hoje foi dificil. Fiz a parte das estatísticas, e para variar, os testes me pegaram de jeito. Me bati muito, errei muito, mas deu pra aprender bastante.
 Hoje, usei o SQL para fazer "contas" para mim: quantos livros cadastrados, quantas paginas lidas no total, nota media dos livros etc. Essa parte foi tranquila, sinto certa facilidade em mexer com SQL.
 Pretendo fazer mais coisas ainda no dia de hoje, mas caso não faca, esse foi o dia de hoje, ja foi um longo dia.
+
+### 22/12/2026
+Estive viajando, não consegui fazer praticamente nada durante a viagem, e acredito que não vou conseguir fazer muita coisa nesse fim de ano. Mas, hoje eu fiz o RF12, definir e ver o progresso de metas. 
+Foi um dos RFs mais longos, demorou um pouco, foi meio cansativo, mas deu pra aprender muita coisa.
