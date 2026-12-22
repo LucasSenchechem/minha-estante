@@ -2,10 +2,12 @@
 from estante.services import (
     buscar_livros_por_termo,
     cadastrar_livros,
+    definir_meta,
     editar_livro,
     obter_detalhes_do_livro,
     obter_estatisticas,
     obter_livros,
+    obter_progresso_meta,
     registrar_fim,
     registrar_inicio,
     registrar_nota,
@@ -51,6 +53,8 @@ def executar():
         print("8 - Terminar leitura.")
         print("9 - Dar nota ao livro.")
         print("10 - Estatísticas.")
+        print("11 - Definir meta anual.")
+        print("12 - Ver o progresso da meta anual.")
         print("0 - Sair.")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -73,6 +77,10 @@ def executar():
             menu_avaliar_livro()
         elif opcao == "10":
             menu_estatisticas()
+        elif opcao == "11":
+            menu_definir_meta()
+        elif opcao == "12":
+            menu_progresso_meta()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -175,4 +183,29 @@ def menu_estatisticas():
     print(f"Total de páginas lidas: {estatisticas['paginas']}")
     print(f"Média da nota dos livros lidos: {estatisticas['media'] or '-'}")
 
+
+def menu_definir_meta():
+    print("\n--- Definir meta anual ---")
+    try:
+        meta = input("Quantos livros você quer ler este ano? ")
+        ano = input("Qual o ano da meta? (selecione ENTER para ser o ano atual) ")
+        ano = definir_meta(meta, ano)
+        print(f"Meta de {ano} registrada com sucesso!")
+    except ValueError as error:
+         print(f"Erro ao definir a meta: {error}")
+
+def menu_progresso_meta():
+    print("\n--- Progresso da meta anual ---")
+    try:    
+        ano = input("Qual ano deseja ver? (selecione ENTER para o ano atual) ")
+        progresso = obter_progresso_meta(ano)
+        if progresso["meta"] is None:
+            print(f"Você leu {progresso['lidos']} em {progresso['ano']}, mas não estabeleceu uma meta nesse ano.")
+        elif progresso["faltam"] == 0:
+            print(f"Parabéns! Você leu {progresso['lidos']} de {progresso['meta']} livros em {progresso['ano']}.")
+        else:
+            print(f"Você leu {progresso['lidos']} de {progresso['meta']} livros em {progresso['ano']}. Faltam {progresso['faltam']}.")
+    
+    except ValueError as error:
+        print(f"Erro ao ver progresso da meta: {error}")
 

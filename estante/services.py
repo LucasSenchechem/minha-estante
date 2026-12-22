@@ -196,6 +196,53 @@ def obter_estatisticas():
     }
 
 
+def validar_ano(ano):
+    """Devolve o ano como número. Se vier vazio ou None, usa o ano atual. Dá erro se não for inteiro."""
+    if not ano:
+        return date.today().year
+    try:
+        return int(ano)
+    except ValueError:
+        raise ValueError("O ano deve ser um número inteiro.")
+
+
+def definir_meta(quantidade_texto, ano=None):
+    """Define uma meta, se o ano for None, usa o ano atual. Dá erro se a quantidade não for inteira ou for menor que 1."""
+    ano = validar_ano(ano)
+    try:
+        quantidade = int(quantidade_texto)
+    except ValueError:
+            raise ValueError("O número deve ser um valor inteiro.")
+    if quantidade < 1:
+        raise ValueError("A meta deve ser maior que zero.")
+    estante.repository.salvar_meta(ano, quantidade)
+
+    return ano
+    
+
+
+def obter_progresso_meta(ano=None):
+    """Devolve um dicionário com ano, meta, lidos e faltam. Meta e faltam ficam None se a meta do ano não foi definida."""
+    ano = validar_ano(ano)
+
+    meta = estante.repository.buscar_meta(ano)
+    lidos = estante.repository.contar_lidos_no_ano(ano)
+
+    if meta is None:
+        faltam = None
+    else:
+        meta = meta[0]
+        faltam = max(meta - lidos, 0)
+            
+    return {
+            "ano": ano,
+            "meta": meta,
+            "lidos": lidos,
+            "faltam": faltam,
+        }
+    
+
+
 
 
     

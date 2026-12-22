@@ -157,3 +157,32 @@ def buscar_estatisticas():
     conexao.close()
     return total, lidos, paginas, media
 
+
+def salvar_meta(ano, quantidade):
+    """Grava a meta de livros do ano."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    cursor.execute("INSERT OR REPLACE INTO metas (ano, quantidade) VALUES (?, ?)", (ano, quantidade))
+    conexao.commit()
+    conexao.close()
+
+
+def buscar_meta(ano):
+    """Devolve (quantidade,) da meta do ano, ou None se não houver meta."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    cursor.execute("SELECT quantidade FROM metas WHERE ano = ?", (ano,))
+    quantidade = cursor.fetchone()
+    conexao.close()
+    return quantidade
+
+
+def contar_lidos_no_ano(ano):
+    """Conta quantos livros tiveram a leitura terminada no ano."""
+    conexao = conectar()    
+    cursor = conexao.cursor()
+    padrao = f"{ano}-%"
+    cursor.execute("SELECT COUNT(*) FROM livros WHERE data_fim LIKE ?", (padrao,))
+    quantidade = cursor.fetchone()[0]
+    conexao.close()
+    return quantidade   
