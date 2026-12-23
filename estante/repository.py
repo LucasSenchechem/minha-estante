@@ -185,4 +185,15 @@ def contar_lidos_no_ano(ano):
     cursor.execute("SELECT COUNT(*) FROM livros WHERE data_fim LIKE ?", (padrao,))
     quantidade = cursor.fetchone()[0]
     conexao.close()
-    return quantidade   
+    return quantidade
+
+
+def listar_livros_completos():
+    """Devolve todos os livros com todas as colunas, para exportação."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT id, titulo, autor, paginas, ano_publicacao, data_inicio, data_fim, avaliacao FROM livros ORDER BY id")
+    livros = cursor.fetchall()
+    conexao.close()
+    return livros   

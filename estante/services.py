@@ -1,3 +1,4 @@
+import csv
 from datetime import date, datetime
 
 import estante.repository
@@ -240,6 +241,22 @@ def obter_progresso_meta(ano=None):
             "lidos": lidos,
             "faltam": faltam,
         }
+
+
+def exportar_csv(caminho="estante.csv"):
+    """Exporta todos os livros para um arquivo CSV. Devolve quantos foram exportados. Dá erro se a estante estiver vazia."""
+    livros = estante.repository.listar_livros_completos()
+    if not livros:
+        raise ValueError("Nenhum livro para exportar.")
+    
+    with open(caminho, "w", newline="", encoding="utf-8-sig") as arquivo:
+        escritor = csv.writer(arquivo)
+        escritor.writerow(["id", "titulo", "autor", "paginas", "ano_publicacao", "data_inicio", "data_fim", "avaliacao"])
+        escritor.writerows(livros)
+
+    return len(livros)
+    
+        
     
 
 

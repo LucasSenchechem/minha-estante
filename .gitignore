@@ -231,5 +231,6 @@ __marimo__/
 .venv/
 __pycache__/
 *.db
+*.csv
 .pytest_cache/
 .DS_Store

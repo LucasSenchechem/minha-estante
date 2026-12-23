@@ -1,3 +1,4 @@
+import csv
 from datetime import date, timedelta
 
 import pytest
@@ -8,6 +9,7 @@ from estante.services import (
     cadastrar_livros,
     definir_meta,
     editar_livro,
+    exportar_csv,
     obter_detalhes_do_livro,
     obter_estatisticas,
     obter_livros,
@@ -411,10 +413,36 @@ def test_recusa_ano_invalido():
         definir_meta("12", "abc")
 
 
+def test_exporta_livros_para_csv(tmp_path):
+    livro_id = cadastrar_lido("Pai Rico, Pai Pobre", "200", "4")
+    caminho = tmp_path / "teste.csv"
+    quantidade = exportar_csv(caminho)
+    with open(caminho, newline="", encoding="utf-8-sig") as arquivo:
+        linhas = list(csv.reader(arquivo))
+    assert quantidade == 1
+    assert linhas[0] == ["id", "titulo", "autor", "paginas", "ano_publicacao", "data_inicio", "data_fim", "avaliacao"]
+    assert linhas[1] == [str(livro_id), "Pai Rico, Pai Pobre", "Autor Teste", "200", "", "2026-12-01", "2026-12-05", "4"]    
 
+
+def test_exporta_todos_os_livros(tmp_path):
+    cadastrar_lido("Biblia", "1000", "5")
+    cadastrar_lido("Arte da Guerra", "120", "4")
+    cadastrar_lido("Pai Rico, Pai Pobre", "200", "4")
+    caminho = tmp_path / "teste.csv"
+    quantidade = exportar_csv(caminho)
+    with open(caminho, newline="", encoding="utf-8-sig") as arquivo:
+         linhas = list(csv.reader(arquivo))
+    assert quantidade == 3
+    assert linhas[0] == ["id", "titulo", "autor", "paginas", "ano_publicacao", "data_inicio", "data_fim", "avaliacao"]
+    assert len(linhas) == 4
+
+
+def test_recusa_exportar_estante_vazia(tmp_path):
+    caminho = tmp_path / "teste.csv"
+    with pytest.raises(ValueError, match="Nenhum livro para exportar."):
+        exportar_csv(caminho)
+    assert not caminho.exists()
        
-
-
 
     
 
