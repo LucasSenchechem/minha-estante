@@ -31,17 +31,17 @@ Utilizo Inteligência Artificial como **apoio** neste projeto, já que estou apr
 
 ## ✨ Funcionalidades
 
-- [ ] Cadastrar livros
-- [ ] Listar livros
-- [ ] Exibir detalhes de um livro
-- [ ] Editar livros
-- [ ] Excluir livros
-- [ ] Buscar livros por título ou autor
-- [ ] Registrar início e término da leitura
-- [ ] Dar nota (1 a 5) aos livros lidos
-- [ ] Exibir estatísticas de leitura
-- [ ] Definir meta anual de leitura
-- [ ] Exportar a estante para CSV
+- [x] Cadastrar livros
+- [x] Listar livros
+- [x] Exibir detalhes de um livro
+- [x] Editar livros
+- [x] Excluir livros
+- [x] Buscar livros por título ou autor
+- [x] Registrar início e término da leitura
+- [x] Dar nota (1 a 5) aos livros lidos
+- [x] Exibir estatísticas de leitura
+- [x] Definir meta anual de leitura
+- [x] Exportar a estante para CSV
 
 > A especificação completa está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
 
