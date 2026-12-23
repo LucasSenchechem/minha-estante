@@ -74,3 +74,7 @@ Pretendo fazer mais coisas ainda no dia de hoje, mas caso não faca, esse foi o 
 ### 22/12/2026
 Estive viajando, não consegui fazer praticamente nada durante a viagem, e acredito que não vou conseguir fazer muita coisa nesse fim de ano. Mas, hoje eu fiz o RF12, definir e ver o progresso de metas. 
 Foi um dos RFs mais longos, demorou um pouco, foi meio cansativo, mas deu pra aprender muita coisa.
+
+### 23/12/2026
+Consegui terminar todos os RFs antes de 2027! Hoje, fiz o RF13, que cria a funcao de exportar a estante em um csv. Eu tinha visto pouca coisa de arquivos na faculdade e no CS50, mas sempre me chamou a atenção, e não foi diferente nesse projeto.
+Esse foi o Requesito mais legal do programa, acho que vai ser um grande diferencial dele, muito legal voce escrever "open estante.csv" no Bash e ele abrir um csv bonitinho. A sintaxe de mexer com arquivos é mais complicada, recorri muito a IA, mas o que importa e aprender a utilizar, agora só falta alguns detalhes para o projeto.
