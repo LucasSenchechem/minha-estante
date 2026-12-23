@@ -146,9 +146,9 @@ pytest
 ## 🗺 Roadmap
 
 - [x] Levantamento de requisitos
-- [ ] **v1.0:** cadastro, listagem, detalhes, edição, exclusão, busca, datas de leitura e nota
-- [ ] **v1.1:** bloqueio de duplicados e estatísticas
-- [ ] **v1.2:** meta anual e exportação para CSV
+- [x] **v1.0:** cadastro, listagem, detalhes, edição, exclusão, busca, datas de leitura e nota
+- [x] **v1.1:** bloqueio de duplicados e estatísticas
+- [x] **v1.2:** meta anual e exportação para CSV
 
 ---
 
