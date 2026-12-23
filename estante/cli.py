@@ -4,6 +4,7 @@ from estante.services import (
     cadastrar_livros,
     definir_meta,
     editar_livro,
+    exportar_csv,
     obter_detalhes_do_livro,
     obter_estatisticas,
     obter_livros,
@@ -55,6 +56,7 @@ def executar():
         print("10 - Estatísticas.")
         print("11 - Definir meta anual.")
         print("12 - Ver o progresso da meta anual.")
+        print("12+1 - Exportar csv.")
         print("0 - Sair.")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
@@ -81,6 +83,8 @@ def executar():
             menu_definir_meta()
         elif opcao == "12":
             menu_progresso_meta()
+        elif opcao == "12+1":
+            menu_exportar()
         elif opcao == "0":
             print("Até mais!")
             break
@@ -208,4 +212,13 @@ def menu_progresso_meta():
     
     except ValueError as error:
         print(f"Erro ao ver progresso da meta: {error}")
+
+
+def menu_exportar():
+    try:
+        print("\n--- Exportar estante ---")
+        exportar = exportar_csv()
+        print(f"{exportar} livro(s) exportado(s) para estante.csv!")
+    except ValueError as error:
+       print(f"Erro ao exportar csv: {error}") 
 
